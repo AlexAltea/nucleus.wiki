@@ -1,8 +1,10 @@
 **Disclaimer**: _At this stage this project could only be interesting for developers, not end-users. Not everything described below is fully implemented, parts of it are features under early development that I consider interesting and worthy of sharing._
 
+---
+
 I started Nucleus about a year and a half ago, with the goal of providing fast retargetable emulation accross different host and guest platforms.
-- Host platforms: Windows, Linux, Android, OS X, iOS.
-- Guest plarforms: PlayStation 3 and PlayStation 4.
+- **Host platforms**: Windows, Linux, Android, OS X, iOS.
+- **Guest plarforms**: PlayStation 3 and PlayStation 4.
 
 Before continuing: I am aware of the technical limitations of matching a cheap Android-based smartphone host with a PlayStation 4 guest. I simply consider that fact irrelevant at the moment.
 Also, at this point there are some issues with many host platforms (anything but Windows, as only the Direct3D12 backend is reliable) and the PlayStation 4 frontends aren't barely able to load ELF files (more information on this below).
@@ -14,7 +16,7 @@ The distinction between *interpreters*, *dynamic recompilers* and *static recomp
 - *Function*: Equivalent to a dynamic recompiler.
 - *Module*: Equivalent to a static recompiler.
 
-The compiler is heavily inspired by Xenia's backends and some books. There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused across other compiler backends.
+The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused across other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
 
 At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts are. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
 https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analyzer
@@ -22,6 +24,9 @@ https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analy
 The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual unit tests: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs. Which
 
 ![](https://i.gyazo.com/7255b132b7713f95df3f0b199a1db944.png)
+
+An example of how these tests look like can be found here:
+https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 
 ## GPU
 Emulating N graphics cards (RSX for PS3, R10XX for PS4, etc.) using M different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing N*M translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just N+M translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
