@@ -18,10 +18,12 @@ The distinction between *interpreters*, *dynamic recompilers* and *static recomp
 
 The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused in other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
 
-At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts are. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
-https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analyzer
+At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts like frontend analyzers. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
 
-The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual **unit tests**: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs. Which
+* https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analyzer
+* https://github.com/AlexAltea/nucleus/tree/master/nucleus/cpu/frontend/ppu/analyzer
+
+The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual **unit tests**: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs.
 
 ![](https://i.gyazo.com/7255b132b7713f95df3f0b199a1db944.png)
 
@@ -29,7 +31,7 @@ An example of how these unit tests look like can be found here:
 https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 
 ## GPU
-Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a **abstract graphics library** that covers all this functionality.
+Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command suebmission. This is solved in Nucleus with a **abstract graphics library** that covers all this functionality.
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
 
@@ -49,7 +51,7 @@ The Widget properties can be easily modified in a CSS fashion thanks to some use
 ![](https://i.gyazo.com/1b7631bb4421cc496febdec7eba70878.png)
 
 ## Debugger
-Even with said UI library, writing a fully functional debugger that covers could be quite a complex task. The UI library is designed to provide simple interaction with installed guest apps, not to design complex development environments. I considered detaching the debugger server (i.e. the emulator itself) from the debugger client (i.e. the application that allows accessing the emulator state).
+Even with said UI library, writing a fully functional debugger that covers could be quite a complex task. The UI library is designed to provide simple interaction with installed guest apps, not to design complex development environments. To have more freedom while designing an emulator debugger, I decided to detach the debugger server (i.e. the emulator itself) from the debugger client (i.e. the application that allows accessing the emulator state).
 
 Previously, the debugger server implemented a REST API via Mongoose (HTML server) which I documented here: [http://docs.nerve.apiary.io/](http://docs.nerve.apiary.io/) Some changes that I have yet to publish, including the replacement of parts where low-latency communication is required with WebSockets (e.g. guest memory management).
 
