@@ -29,13 +29,14 @@ An example of how these unit tests look like can be found here:
 https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 
 ## GPU
-Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
+Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a **abstract graphics library** that covers all this functionality.
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
 
-Information about this abstract graphics library can be found in its headers:
+* Information about this abstract graphics library can be found in its headers:
 https://github.com/AlexAltea/nucleus/tree/master/nucleus/graphics
-Documents containing information about the PlayStation 3 GPU can be found here:
+
+* Documents containing information about the PlayStation 3 GPU can be found here:
 https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/gpu.md
 
 ## UI
