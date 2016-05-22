@@ -18,6 +18,8 @@ The compiler is heavily inspired by Xenia's backends and some books. There are n
 
 The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual unit tests: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs. Which
 
+![](https://i.gyazo.com/7255b132b7713f95df3f0b199a1db944.png)
+
 ## GPU
 Emulating N graphics cards (RSX for PS3, R10XX for PS4, etc.) using M different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing N*M translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just N+M translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
 
