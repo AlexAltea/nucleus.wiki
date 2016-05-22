@@ -11,10 +11,10 @@ Also, at this point there are some issues with many host platforms (anything but
 
 ## CPU
 The distinction between *interpreters*, *dynamic recompilers* and *static recompilers* that is commonly found in current emulators is, in my opinion, unnecessary. Any of these three paradigms could be used in an emulator by writing single *binary translator* capable of processing *translation units* of different size. The difference betweeen these translation strategies (interpreters, recompilers) would arise from the different translation unit sizes. For instance:
-- *Instruction*: Equivalent to an interpreter.
-- *Block*: Equivalent to fine-grained dynamic recompiler, suitable for cases where oddly handwritten machine code might make function detection hard.
-- *Function*: Equivalent to a dynamic recompiler.
-- *Module*: Equivalent to a static recompiler.
+- **Instruction**: Equivalent to an interpreter.
+- **Block**: Equivalent to fine-grained dynamic recompiler, suitable for cases where oddly handwritten machine code might make function detection hard.
+- **Function**: Equivalent to a dynamic recompiler.
+- **Module**: Equivalent to a static recompiler.
 
 The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused in other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
 
