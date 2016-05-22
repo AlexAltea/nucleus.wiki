@@ -33,8 +33,6 @@ Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ differ
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
 
-Documents about
-
 ## UI
 Writing an UI is as simple as using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad). That way we don't need big UI libraries such as Qt/wxWidgets. Aside from avoiding unnecessary bloatware, it would allows for some fancy. All that we need for the UI to be visible is creating a window (Win32, Xlib, Wayland, etc.) and passing its handle to the abstract graphics initialiator.
 
@@ -70,9 +68,10 @@ Link: [https://github.com/AlexAltea/ps3autotests](https://github.com/AlexAltea/p
 PlayStation 3 homebrew demo running in Nucleus:
 ![](https://i.gyazo.com/d8a9a13c872d288b5b0a6fe208c47944.gif)
 
-## Misc
+## Other
 
 For further docs please check: https://github.com/AlexAltea/nucleus/tree/master/docs
+I probably have forgotten to mention many other things. For further dicussion, please join [`#nucleus-emu`](http://webchat.freenode.net/?channels=%23nucleus-emu) at `irc.freenode.org:6667`.
 
 ---
 
