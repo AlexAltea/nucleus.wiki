@@ -28,7 +28,11 @@ Thus, any guest GPU only need to interact with this library (e.g. creating abstr
 ## UI
 Writing an UI, just reduces to using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad).
 
----
+Specifically, in Nucleus, the UI is made of a stack multiple screens: independent trees of widgets that are rendered to the Nucleus window. In this stack only the top screen receives the event signals. The tree of Widgets is similar to HTML, where the internal nodes are *Container*, and the leaves are *Text* or *Image*. Other widgets (*Button*, *List*, etc.) are defined trees of the three previously mentioned Widget types.
+
+The Widget properties can be easily modified in a CSS fashion thanks to some user-defined literals and *Length* types, for instance: `button.style.width = 100_px;` and `paragraph.style.margin.top = 2_cm;`. The actual viewport coordinates are later computed while traversing down the tree with information from the window width, height, DPI, etc.
+
+![](https://i.gyazo.com/1b7631bb4421cc496febdec7eba70878.png)
 
 ## Debugger
 Even with said UI library, writing a fully functional debugger that covers could be quite a complex task. The UI library is designed to provide simple interaction with installed guest apps, not to design complex development environments. I considered detaching the debugger server (i.e. the emulator itself) from the debugger client (i.e. the application that allows accessing the emulator state).
@@ -43,12 +47,9 @@ The debugger client is written in HTML5 as I considered the most flexible way to
 
 ## Frontends
 
-- PlayStation 3: 
+- **PlayStation 3**: The PowerPC frontend is finished, tested and working perfectly (aside from Altivec extensions), the SPU frontend is at the time a work in progress. The decoder does not generate enough information at the moment to make a per-module translation possible, but it works fine on a per-function basis. The RSX frontend (GPU) also works for translating simple vertex/fragment shaders and managing the guest GPU resources. At the moment many syscalls are yet to be reversed, although the ones implemented at the moment are enough to run simple demos.
 
-- PlayStation 4: Having access to decrypted modules, decrypted kernel and the release of the free and open-source SDK's at https://github.com/CTurt/PS4-SDK and https://github.com/ps4dev/ps4sdk
-Make it possible
-
-More information:
+- **PlayStation 4**: Having access to decrypted kernel, decrypted modules and the release of the free and open-source SDK's at https://github.com/CTurt/PS4-SDK and https://github.com/ps4dev/ps4sdk all the information required to write a PS4 emulator is there. The first attempt at Nucleus was to load the PS4 executable files as Wine does. All the technical challenges have been studied before, and it has been proven to work. The remaining part is to reverse-engineer and reimplement OS syscalls based and implment a GPU frontend for the Liverpool/R10XX guest GPU. More information:
 - https://github.com/AlexAltea/nucleus/commit/1495301d3fd79e258df25a5647d3d7d4cb33a72d#commitcomment-17053672
 - http://blog.ghettoha.xxx/executing-bsd-elfs-in-windows/
 
