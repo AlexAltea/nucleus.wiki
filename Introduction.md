@@ -1,4 +1,4 @@
-**Disclaimer**: _At this stage this project could only be interesting for developers, not end-users. Not everything described below is fully implemented, parts of it are features under early development that I consider interesting and worthy of sharing._
+**Disclaimer**: _At this stage this project could only be interesting for developers, not end-users. Not everything described below is fully implemented, parts of it are just features under early development that I consider interesting and worthy of sharing._
 
 ---
 
@@ -16,7 +16,7 @@ The distinction between *interpreters*, *dynamic recompilers* and *static recomp
 - *Function*: Equivalent to a dynamic recompiler.
 - *Module*: Equivalent to a static recompiler.
 
-The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused across other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
+The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused in other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
 
 At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts are. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
 https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analyzer
@@ -32,6 +32,11 @@ https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
+
+Information about this abstract graphics library can be found in its headers:
+https://github.com/AlexAltea/nucleus/tree/master/nucleus/graphics
+Documents containing information about the PlayStation 3 GPU can be found here:
+https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/gpu.md
 
 ## UI
 Writing an UI is as simple as using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad). That way we don't need big UI libraries such as Qt/wxWidgets. Aside from avoiding unnecessary bloatware, it would allows for some fancy. All that we need for the UI to be visible is creating a window (Win32, Xlib, Wayland, etc.) and passing its handle to the abstract graphics initialiator.
