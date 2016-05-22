@@ -21,17 +21,19 @@ The compiler is heavily inspired by Xenia's backends and some other books (kudos
 At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts are. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
 https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/cpu.md#analyzer
 
-The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual unit tests: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs. Which
+The frontends (e.g. PowerPC) also includes an JIT assembler to generate guest machine code required for testing. Unlike testing in most emulators, these are actual **unit tests**: An initial guest state is given, a single instruction is translated and run, and the resulting state is compared to an expected state described by the guest ISA specs. Which
 
 ![](https://i.gyazo.com/7255b132b7713f95df3f0b199a1db944.png)
 
-An example of how these tests look like can be found here:
+An example of how these unit tests look like can be found here:
 https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 
 ## GPU
-Emulating N graphics cards (RSX for PS3, R10XX for PS4, etc.) using M different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing N*M translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just N+M translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
+Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing _N_*_M_ translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just _N_+_M_ translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with a abstract graphics library that covers all this functionality.
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
+
+Documents about
 
 ## UI
 Writing an UI is as simple as using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad). That way we don't need big UI libraries such as Qt/wxWidgets. Aside from avoiding unnecessary bloatware, it would allows for some fancy. All that we need for the UI to be visible is creating a window (Win32, Xlib, Wayland, etc.) and passing its handle to the abstract graphics initialiator.
@@ -49,7 +51,8 @@ Previously, the debugger server implemented a REST API via Mongoose (HTML server
 
 The debugger client is written in HTML5 as I considered the most flexible way to go, however with the documentation anyone could write a Qt/wxWidgets frontend. The debugger client takes care of pre-processing most of the data the server transmits, even instruction disassembling via [http://alexaltea.github.io/capstone.js/](http://alexaltea.github.io/capstone.js/). The previous version was written in AngularJS 1.x and now I'm transitioning it to Angular2 + TypeScript.
 
-![https://embed.gyazo.com/2b3bdec14e73c35e7c17d70cea30a9a3.png](https://embed.gyazo.com/2b3bdec14e73c35e7c17d70cea30a9a3.png)
+![](https://embed.gyazo.com/2b3bdec14e73c35e7c17d70cea30a9a3.png)
+![](https://i.gyazo.com/cbdb8a91a4c9248505484fe0a33d9f86.png)
 
 ## Testing
 
@@ -67,6 +70,10 @@ Link: [https://github.com/AlexAltea/ps3autotests](https://github.com/AlexAltea/p
 PlayStation 3 homebrew demo running in Nucleus:
 ![](https://i.gyazo.com/d8a9a13c872d288b5b0a6fe208c47944.gif)
 
+## Misc
+
+For further docs please check: https://github.com/AlexAltea/nucleus/tree/master/docs
+
 ---
 
-**TL;DR**: Next-gen guests need next-gen emulators. Writing emulators from scratch everytime is a fun and instructive task, but feels like reinventing the wheel 90% of the time. Having a common infrastructure that simplifies the creation of modern platform emulators would be nice.
+**TL;DR**: _Next-gen guests need next-gen emulators. Writing emulators from scratch everytime is a fun and instructive task, but feels like reinventing the wheel 90% of the time. Having a common infrastructure that simplifies the creation of modern platform emulators would be nice._
