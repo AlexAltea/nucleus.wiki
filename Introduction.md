@@ -4,7 +4,7 @@ I started Nucleus about a year and a half ago, with the goal of providing fast r
 - Host platforms: Windows, Linux, Android, OS X, iOS.
 - Guest plarforms: PlayStation 3 and PlayStation 4.
 
-Before continuing: I am aware of the technical limitations of matching a cheap Android-based smartphone host with a PlayStation 4 guest but I simply consider that fact irrelevant at the moment.
+Before continuing: I am aware of the technical limitations of matching a cheap Android-based smartphone host with a PlayStation 4 guest. I simply consider that fact irrelevant at the moment.
 Also, at this point there are some issues with many host platforms (anything but Windows, as only the Direct3D12 backend is reliable) and the PlayStation 4 frontends aren't barely able to load ELF files (more information on this below).
 
 ## CPU
