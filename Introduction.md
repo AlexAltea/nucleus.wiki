@@ -50,10 +50,11 @@ The debugger client is written in HTML5 as I considered the most flexible way to
 - **PlayStation 3**: The PowerPC frontend is finished, tested and working perfectly (aside from Altivec extensions), the SPU frontend is at the time a work in progress. The decoder does not generate enough information at the moment to make a per-module translation possible, but it works fine on a per-function basis. The RSX frontend (GPU) also works for translating simple vertex/fragment shaders and managing the guest GPU resources. At the moment many syscalls are yet to be reversed, although the ones implemented at the moment are enough to run simple demos.
 
 - **PlayStation 4**: Having access to decrypted kernel, decrypted modules and the release of the free and open-source SDK's at https://github.com/CTurt/PS4-SDK and https://github.com/ps4dev/ps4sdk all the information required to write a PS4 emulator is there. The first attempt at Nucleus was to load the PS4 executable files as Wine does. All the technical challenges have been studied before, and it has been proven to work. The remaining part is to reverse-engineer and reimplement OS syscalls based and implment a GPU frontend for the Liverpool/R10XX guest GPU. More information:
-- https://github.com/AlexAltea/nucleus/commit/1495301d3fd79e258df25a5647d3d7d4cb33a72d#commitcomment-17053672
-- http://blog.ghettoha.xxx/executing-bsd-elfs-in-windows/
+  - https://github.com/AlexAltea/nucleus/commit/1495301d3fd79e258df25a5647d3d7d4cb33a72d#commitcomment-17053672
+  - http://blog.ghettoha.xxx/executing-bsd-elfs-in-windows/
 
-You might wonder if this 
+PlayStation 3 homebrew demo running in Nucleus:
+![](https://i.gyazo.com/d8a9a13c872d288b5b0a6fe208c47944.gif)
 
 ---
 
