@@ -2,15 +2,15 @@
 
 ---
 
-I started Nucleus about a year and a half ago, with the goal of providing fast retargetable emulation accross different host and guest platforms.
+I started Nucleus about a year and a half ago, with the goal of providing fast retargetable emulation across different host and guest platforms.
 - **Host platforms**: Windows, Linux, Android, OS X, iOS.
-- **Guest plarforms**: PlayStation 3 and PlayStation 4.
+- **Guest platforms**: PlayStation 3 and PlayStation 4.
 
 Before continuing: I am aware of the technical limitations of matching a cheap Android-based smartphone host with a PlayStation 4 guest. I simply consider that fact irrelevant at the moment.
 Also, at this point there are some issues with many host platforms (anything but Windows, as only the Direct3D12 backend is reliable) and the PlayStation 4 frontends aren't barely able to load ELF files (more information on this below).
 
 ## CPU
-The distinction between *interpreters*, *dynamic recompilers* and *static recompilers* that is commonly found in current emulators is, in my opinion, unnecessary. Any of these three paradigms could be used in an emulator by writing single *binary translator* capable of processing *translation units* of different size. The difference betweeen these translation strategies (interpreters, recompilers) would arise from the different translation unit sizes. For instance:
+The distinction between *interpreters*, *dynamic recompilers* and *static recompilers* that is commonly found in current emulators is, in my opinion, unnecessary. Any of these three paradigms could be used in an emulator by writing single *binary translator* capable of processing *translation units* of different size. The difference between these translation strategies (interpreters, recompilers) would arise from the different translation unit sizes. For instance:
 - **Instruction**: Equivalent to an interpreter.
 - **Block**: Equivalent to fine-grained dynamic recompiler, suitable for cases where oddly handwritten machine code might make function detection hard.
 - **Function**: Equivalent to a dynamic recompiler.
@@ -31,7 +31,7 @@ An example of how these unit tests look like can be found here:
 https://github.com/AlexAltea/nucleus/blob/master/tests/cpu/ppc/ppc_integer.cpp
 
 ## GPU
-Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing N·M translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just N+M translators. However there are other tasks remaining like managing the host GPU pipeline, resources and command suebmission. This is solved in Nucleus with a **abstract graphics library** that covers all this functionality.
+Emulating _N_ graphics cards (RSX for PS3, R10XX for PS4, etc.) using _M_ different backends (Direct3D12, Vulkan, Metal, etc.), will imply writing N·M translators. Translating through an intermediate representation (e.g. SPIR-V) like with the CPU binary translator could reduce this to just N+M translators. However, there are other tasks remaining like managing the host GPU pipeline, resources and command submission. This is solved in Nucleus with an **abstract graphics library** that covers all this functionality.
 
 Thus, any guest GPU only need to interact with this library (e.g. creating abstract resources, abstract command buffers, SPIR-V based shaders) and the backends will ensure all these inputs are properly translated to something the host system can actually work with.
 
@@ -42,7 +42,7 @@ https://github.com/AlexAltea/nucleus/tree/master/nucleus/graphics
 https://github.com/AlexAltea/nucleus/blob/master/docs/technical/ps3/gpu.md
 
 ## UI
-Writing an UI is as simple as using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad). That way we don't need big UI libraries such as Qt/wxWidgets. Aside from avoiding unnecessary bloatware, it would allows for some fancy. All that we need for the UI to be visible is creating a window (Win32, Xlib, Wayland, etc.) and passing its handle to the abstract graphics initialiator.
+Writing an UI is as simple as using the abstract graphics library mentioned above and handling events each platform fires (mouse, keyboard, touch, gamepad). That way we don't need big UI libraries such as Qt/wxWidgets. Aside from avoiding unnecessary bloatware, it would allow us to apply advanced UI effects. All that we need for the UI to be visible is creating a window (Win32, Xlib, Wayland, etc.) and passing its handle to the abstract graphics initializator.
 
 Specifically, in Nucleus, the UI is made of a stack multiple screens: independent trees of widgets that are rendered to the Nucleus window. In this stack only the top screen receives the event signals. The tree of Widgets is similar to HTML, where the internal nodes are *Container*, and the leaves are *Text* or *Image*. Other widgets (*Button*, *List*, etc.) are defined trees of the three previously mentioned Widget types.
 
@@ -79,7 +79,7 @@ PlayStation 3 homebrew demo running in Nucleus:
 ## Other
 
 For further docs please check: https://github.com/AlexAltea/nucleus/tree/master/docs
-I probably have forgotten to mention many other things. For further dicussion, please join [`#nucleus-emu`](http://webchat.freenode.net/?channels=%23nucleus-emu) at `irc.freenode.org:6667`.
+I probably have forgotten to mention many other things. For further discussion, please join [`#nucleus-emu`](http://webchat.freenode.net/?channels=%23nucleus-emu) at `irc.freenode.org:6667`.
 
 ---
 
