@@ -16,7 +16,7 @@ The distinction between *interpreters*, *dynamic recompilers* and *static recomp
 - **Function**: Equivalent to a dynamic recompiler.
 - **Module**: Equivalent to a static recompiler.
 
-The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes, and the some base compiler/assembler classes that are going to be reused in other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized.
+The compiler is heavily inspired by Xenia's backends and some other books (kudos to benvanik for his awesome tips). There are not many differences aside from slightly different opcodes and some base compiler/assembler classes that are going to be reused in other compiler backends. Some parts in the emitter (e.g. constant formation) have been slightly optimized as well.
 
 At the moment, there is no frontend that generates enough information to make a per-module translation possible. But some essential parts are, like frontend analyzers. The way in which such a translation would be implemented involves the detection of all functions, followed by an analysis pass on each function monitoring register usage and comparing it with the guest ABI to determine the argument/return types of the function. More information about this:
 
